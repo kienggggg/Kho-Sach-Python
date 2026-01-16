@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang = "vi">
+    <head>
+        <meta charset="utf-8">
+        <title>Kho sách của tôi</title>
+        <style>
+            body { font-family: sans-serif; background-color: #f4f4f4; padding: 20px;}
+            h1 {color: #2c3e50; text-align: center;}
+            /* Trang trí bảng*/
+            table {width: 100%; border-collapse: collapse; background: white; box-shadow: 0 0 10px rgba(0, 0, 0, 1);}
+            th {background-color: #2980b9; color: white; padding: 10px;}
+            td {padding: 10px; border-bottom: 1px solid #ddd;}
+            tr:hover{background-color: #f1f1f1;} /* Di chuyển chuột vào thì đổi màu */
+            .gia_tien {color: #e74c3c; font-weight: bold;}
+        </style>
+    </head>
+    <body>
+        <h1>Danh sách trong kho</h1>
+        <div style="text-align: center; margin-bottom: 20px;">
+            <form action="/" method="get">
+                <input type="text" name="tim_kiem" placeholder="Nhập tên sách....." style="padding: 10px; width: 300px;">
+                <button type="submit" style="padding: 10px; background: #2980b9; color: white; border: none; cursor: pointer;">TÌM KIẾM</button>
+                <a href="/" style="margin-left: 10px; text-decoration: none;color: #555;">(Hiện tất cả)</a>
+            </form>
+        </div>
+        <p>Tổng số lượng: <b>{{ so_luong }}</b> cuốn</p>
+        <table>
+            <tr>
+                <th>STT</th>
+                <th>Tên Sách</th>
+                <th>Giá tiền</th>
+            </tr>
+            {% for sach in danh_sach_gui_sang %}
+            <tr>
+                <td>{{ sach[0] }}</td><td> {{ sach[1] }}</td><td class="gia_tien">£{{ sach[2] }}</td>
+            </tr>
+            {% endfor %}
+        </table>
+    </body>
+</html>
